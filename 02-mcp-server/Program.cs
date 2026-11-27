@@ -34,8 +34,10 @@ public static class RepoTools
             return !pathSegments.Any(segment => 
                 excluded.Contains(segment, StringComparer.OrdinalIgnoreCase));
         })
-        .Select(path => Path.GetRelativePath(Root, path).Replace('\\', '/'));
+        .Select(path => Path.GetRelativePath(Root, path).Replace('\\', '/')).ToList();
+        if (!fileList.Any()) return "No .cs files found under the repository root (bin/obj excluded).";
         return string.Join("\n", fileList);
+
     }
 
     [McpServerTool(Name = "read_file"), Description("TODO 2")]
